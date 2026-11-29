@@ -22,14 +22,14 @@
       "source": "/register",
       "destination": {
         "service": "web",
-        "path": "/"
+        "path": "/index.html"
       }
     },
     {
       "source": "/login",
       "destination": {
         "service": "web",
-        "path": "/"
+        "path": "/index.html"
       }
     },
     {
