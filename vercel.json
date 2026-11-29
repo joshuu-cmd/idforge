@@ -19,6 +19,20 @@
       }
     },
     {
+      "source": "/register",
+      "destination": {
+        "service": "web",
+        "path": "/"
+      }
+    },
+    {
+      "source": "/login",
+      "destination": {
+        "service": "web",
+        "path": "/"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "web"
