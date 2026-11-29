@@ -260,7 +260,7 @@ ul a:hover {
     border-radius: 8px;
     border: none;
     align-self: flex-start;
-    margin: 0%;
+    margin-left: 8px;
 }
 #designer:hover{
   border: none;
