@@ -20,17 +20,11 @@
     },
     {
       "source": "/register",
-      "destination": {
-        "service": "web",
-        "path": "/index.html"
-      }
+      "destination": "/"
     },
     {
       "source": "/login",
-      "destination": {
-        "service": "web",
-        "path": "/index.html"
-      }
+      "destination": "/"
     },
     {
       "source": "/(.*)",
