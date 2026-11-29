@@ -11,7 +11,6 @@ function Register() {
 
         const formData = new FormData(event.currentTarget);
         const username = String(formData.get("username") ?? "").trim().toLowerCase();
-        const email = String(formData.get("email") ?? "").trim();
         const password = String(formData.get("password") ?? "");
         const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
@@ -35,7 +34,7 @@ function Register() {
             session: { access_token: string; refresh_token: string };
             message?: string;
         }>("register-with-username", {
-            body: { username, email, password },
+            body: { username, password },
         });
 
         if (error || !data?.session) {
@@ -61,8 +60,6 @@ function Register() {
             <form onSubmit={handleSubmit}>
                 <label htmlFor="username">Username:</label>
                 <input id="username" required name="username" autoComplete="username" placeholder="username" />
-                <label htmlFor="email">Email:</label>
-                <input id="email" required name="email" type="email" autoComplete="email" placeholder="you@example.com" />
                 <label htmlFor="password">Password:</label>
                 <input id="password" required name="password" type="password" autoComplete="new-password" />
                 <label htmlFor="confirmPassword">Confirm password:</label>

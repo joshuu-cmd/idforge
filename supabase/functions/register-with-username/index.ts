@@ -23,17 +23,16 @@ Deno.serve(async (request) => {
   }
 
   try {
-    const { username: rawUsername, email: rawEmail, password } = await request.json();
+    const { username: rawUsername, password } = await request.json();
     const username = typeof rawUsername === "string" ? rawUsername.trim().toLowerCase() : "";
-    const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
+    const email = `${username}@users.idforge.invalid`;
 
     if (
       !/^[a-z0-9_]{3,30}$/.test(username)
-      || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       || typeof password !== "string"
       || password.length < 8
     ) {
-      return jsonResponse({ message: "Enter a valid username, email, and password." }, 400);
+      return jsonResponse({ message: "Enter a valid username and password." }, 400);
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
