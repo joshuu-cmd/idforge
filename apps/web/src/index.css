@@ -245,7 +245,7 @@ ul a:hover {
   min-width: 100vw;
   min-height: 100vh;
   position: absolute;
-  background-color: #cedbe8;
+  background-color: #bccad9;
   padding-left:69px;
   padding-top:47px;
   display: flex;
@@ -260,14 +260,18 @@ ul a:hover {
     border-radius: 8px;
     border: none;
     align-self: flex-start;
+    margin: 0%;
 }
 #designer:hover{
   border: none;
   cursor: pointer;
   background-color: #6c778f;
 }
+#template h2{
+  margin-right: 20vw;
+}
 #front{
-  border: dotted 1px orange;
+  border: dotted 3px rgb(251, 164, 3);
   height: 300px;
   max-width:400px;
   width: 80vw;
@@ -275,6 +279,7 @@ ul a:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-right: 20vw;
 
 }
 #front button{
