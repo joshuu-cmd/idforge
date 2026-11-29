@@ -19,7 +19,7 @@ Deno.serve(async (request) => {
   }
 
   if (request.method !== "POST") {
-    return jsonResponse({ message: "Method not allowed" }, 405);
+    return jsonResponse({ code: "method_not_allowed", message: "Method not allowed." }, 405);
   }
 
   try {
@@ -27,7 +27,10 @@ Deno.serve(async (request) => {
     const username = typeof rawUsername === "string" ? rawUsername.trim().toLowerCase() : "";
 
     if (!/^[a-z0-9_]{3,30}$/.test(username) || typeof password !== "string" || !password) {
-      return jsonResponse({ message: "Invalid username or password" }, 400);
+      return jsonResponse({
+        code: "invalid_input",
+        message: "Enter a valid username and password.",
+      }, 400);
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -35,7 +38,10 @@ Deno.serve(async (request) => {
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!supabaseUrl || !anonKey || !serviceRoleKey) {
       console.error("Username login function is missing Supabase environment variables.");
-      return jsonResponse({ message: "Unable to sign in" }, 500);
+      return jsonResponse({
+        code: "service_unavailable",
+        message: "Sign-in is temporarily unavailable. Please try again later.",
+      }, 500);
     }
 
     const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -49,10 +55,16 @@ Deno.serve(async (request) => {
 
     if (profileError) {
       console.error("Username lookup failed:", profileError.message);
-      return jsonResponse({ message: "Unable to sign in" }, 500);
+      return jsonResponse({
+        code: "username_lookup_failed",
+        message: "Could not sign in right now. Please try again.",
+      }, 500);
     }
     if (!profile?.email) {
-      return jsonResponse({ message: "Username or password is incorrect" }, 401);
+      return jsonResponse({
+        code: "invalid_credentials",
+        message: "Username or password is incorrect.",
+      }, 401);
     }
 
     const authClient = createClient(supabaseUrl, anonKey, {
@@ -64,7 +76,10 @@ Deno.serve(async (request) => {
     });
 
     if (error || !data.session) {
-      return jsonResponse({ message: "Username or password is incorrect" }, 401);
+      return jsonResponse({
+        code: "invalid_credentials",
+        message: "Username or password is incorrect.",
+      }, 401);
     }
 
     return jsonResponse({
@@ -75,6 +90,9 @@ Deno.serve(async (request) => {
     }, 200);
   } catch (error) {
     console.error("Username login failed:", error);
-    return jsonResponse({ message: "Unable to sign in" }, 500);
+    return jsonResponse({
+      code: "sign_in_failed",
+      message: "Could not sign in right now. Please try again.",
+    }, 500);
   }
 });

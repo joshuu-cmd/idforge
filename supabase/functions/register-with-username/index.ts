@@ -19,7 +19,7 @@ Deno.serve(async (request) => {
   }
 
   if (request.method !== "POST") {
-    return jsonResponse({ message: "Method not allowed" }, 405);
+    return jsonResponse({ code: "method_not_allowed", message: "Method not allowed." }, 405);
   }
 
   try {
@@ -29,10 +29,18 @@ Deno.serve(async (request) => {
 
     if (
       !/^[a-z0-9_]{3,30}$/.test(username)
-      || typeof password !== "string"
-      || password.length < 8
     ) {
-      return jsonResponse({ message: "Enter a valid username and password." }, 400);
+      return jsonResponse({
+        code: "invalid_username",
+        message: "Username must be 3–30 characters using letters, numbers, or underscores.",
+      }, 400);
+    }
+
+    if (typeof password !== "string" || password.length < 8) {
+      return jsonResponse({
+        code: "password_too_short",
+        message: "Password must be at least 8 characters.",
+      }, 400);
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -40,12 +48,36 @@ Deno.serve(async (request) => {
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!supabaseUrl || !anonKey || !serviceRoleKey) {
       console.error("Username registration function is missing Supabase environment variables.");
-      return jsonResponse({ message: "Unable to create your account." }, 500);
+      return jsonResponse({
+        code: "service_unavailable",
+        message: "Registration is temporarily unavailable. Please try again later.",
+      }, 500);
     }
 
     const adminClient = createClient(supabaseUrl, serviceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
+    const { data: existingProfile, error: usernameLookupError } = await adminClient
+      .from("profiles")
+      .select("id")
+      .eq("username", username)
+      .maybeSingle();
+
+    if (usernameLookupError) {
+      console.error("Username availability check failed:", usernameLookupError.message);
+      return jsonResponse({
+        code: "username_check_failed",
+        message: "Couldn't check username availability. Please try again.",
+      }, 500);
+    }
+
+    if (existingProfile) {
+      return jsonResponse({
+        code: "username_taken",
+        message: "That username is already taken.",
+      }, 409);
+    }
+
     const { error: createError } = await adminClient.auth.admin.createUser({
       email,
       password,
@@ -54,7 +86,18 @@ Deno.serve(async (request) => {
     });
 
     if (createError) {
-      return jsonResponse({ message: createError.message }, 400);
+      if (createError.code === "email_exists" || createError.code === "user_already_exists") {
+        return jsonResponse({
+          code: "username_taken",
+          message: "That username is already taken.",
+        }, 409);
+      }
+
+      console.error("Account creation failed:", createError.message);
+      return jsonResponse({
+        code: "account_creation_failed",
+        message: "Could not create your account. Please try again.",
+      }, 400);
     }
 
     const authClient = createClient(supabaseUrl, anonKey, {
@@ -64,7 +107,10 @@ Deno.serve(async (request) => {
 
     if (error || !data.session) {
       console.error("New account sign-in failed:", error?.message ?? "No session returned.");
-      return jsonResponse({ message: "Your account was created, but automatic sign-in failed. Please log in." }, 500);
+      return jsonResponse({
+        code: "automatic_sign_in_failed",
+        message: "Your account was created, but automatic sign-in failed. Please log in.",
+      }, 500);
     }
 
     return jsonResponse({
@@ -75,6 +121,9 @@ Deno.serve(async (request) => {
     }, 200);
   } catch (error) {
     console.error("Username registration failed:", error);
-    return jsonResponse({ message: "Unable to create your account." }, 500);
+    return jsonResponse({
+      code: "registration_failed",
+      message: "Could not create your account. Please try again.",
+    }, 500);
   }
 });

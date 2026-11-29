@@ -3,6 +3,7 @@
 
 import { useState, type FormEvent } from "react";
 import { supabase } from "../../lib/supabase";
+import { getEdgeFunctionErrorMessage } from "../../lib/edgeFunctionError";
 
 function Login() {
     const [errorMessage, setErrorMessage] = useState("");
@@ -26,9 +27,19 @@ function Login() {
             session: { access_token: string; refresh_token: string };
         }>("login-with-username", { body: { username, password } });
 
-        if (error || !data?.session) {
+        if (error) {
             setIsSubmitting(false);
-            setErrorMessage("Username or password is incorrect.");
+            setErrorMessage(await getEdgeFunctionErrorMessage(
+                error,
+                "sign-in service",
+                "Could not sign in. Please try again.",
+            ));
+            return;
+        }
+
+        if (!data?.session) {
+            setIsSubmitting(false);
+            setErrorMessage("Could not sign in. Please try again.");
             return;
         }
 

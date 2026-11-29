@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "../../lib/supabase";
+import { getEdgeFunctionErrorMessage } from "../../lib/edgeFunctionError";
 
 function Register() {
     const [errorMessage, setErrorMessage] = useState("");
@@ -37,9 +38,19 @@ function Register() {
             body: { username, password },
         });
 
-        if (error || !data?.session) {
+        if (error) {
             setIsSubmitting(false);
-            setErrorMessage(data?.message ?? error?.message ?? "Could not create your account.");
+            setErrorMessage(await getEdgeFunctionErrorMessage(
+                error,
+                "registration service",
+                "Could not create your account. Please try again.",
+            ));
+            return;
+        }
+
+        if (!data?.session) {
+            setIsSubmitting(false);
+            setErrorMessage("Could not create your account. Please try again.");
             return;
         }
 
