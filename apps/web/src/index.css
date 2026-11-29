@@ -250,7 +250,6 @@ ul a:hover {
   display: flex;
   align-items: center;
   flex-direction: column;
-  overflow: hidden;
   
 }
 #designer{
@@ -266,6 +265,11 @@ ul a:hover {
   border: none;
   cursor: pointer;
   background-color: #6c778f;
+}
+#front .template-image-preview {
+  max-width: 90%;
+  max-height: 160px;
+  object-fit: contain;
 }
 #front{
   border: dotted 3px rgb(251, 164, 3);
@@ -290,16 +294,73 @@ ul a:hover {
   font-size: 18px;
   margin-top: 7px;
 }
-#front form{
+#front .template-upload-actions{
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0;
-
+  justify-content: center;
+  gap: 10px;
+}
+#front .template-upload-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+#front .template-upload-actions button:last-child {
+  background-color: #6c778f;
+}
+#front input[type="file"] {
+  max-width: 90%;
+}
+.template-upload-message {
+  max-width: 90%;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 #front label{
   margin-bottom: 7px;
   
+}
+#saved-templates{
+  margin-top: 20px;
+  width: 180px;
+  border: none;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 7px;
+  background-color: #3a3a8c;
+  color: #eeeff0;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  transition: transform 0.4s ease;
+  font-size: 16px;
+}
+#saved-templates:hover{
+  transform:  translateY(-3px);
+  box-shadow: 0 0 20px rgb(95, 92, 92);
+}
+#template-gallery {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 47px 20px;
+  background-color: #bccad9;
+}
+#template-gallery h1 {
+  text-align: center;
+}
+.template-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 24px auto;
+}
+.template-gallery-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
 }
 
 
