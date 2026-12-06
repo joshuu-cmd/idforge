@@ -3,6 +3,7 @@ import profile from './profile1.jpeg'
 import Sidebar from '../components/common/Sidebar';
 import { useState } from 'react';
 import Template from '../features/designer/DesignerCanvas'
+import TemplateGallery from '../features/templates/TemplateGallery';
 
 type DashboardProps = {
     name: string;
@@ -14,9 +15,29 @@ function Dashboard({name, onLogout }: DashboardProps) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [isprofileOpen, setIsProfileOpen] = useState(false);
     const [isTemplateOpen, setIsTemplateOpen] = useState(false);
+    const [isTemplateGalleryOpen, setIsTemplateGalleryOpen] = useState(false);
 
     if (isTemplateOpen) {
-        return <Template onClose={() => setIsTemplateOpen(false)} />;
+        return (
+            <Template
+                onClose={() => setIsTemplateOpen(false)}
+                onViewTemplates={() => {
+                    setIsTemplateOpen(false);
+                    setIsTemplateGalleryOpen(true);
+                }}
+            />
+        );
+    }
+
+    if (isTemplateGalleryOpen) {
+        return (
+            <TemplateGallery
+                onClose={() => {
+                    setIsTemplateGalleryOpen(false);
+                    setIsTemplateOpen(true);
+                }}
+            />
+        );
     }
 
     return (
