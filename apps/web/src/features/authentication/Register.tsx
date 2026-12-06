@@ -80,6 +80,7 @@ function Register() {
                     {isSubmitting ? "Registering..." : "Register"}
                 </button>
                 <p>Already have an account? <a href="/login">Login</a></p>
+
             </form>
         </div>
     );
