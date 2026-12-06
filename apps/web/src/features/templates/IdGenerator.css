@@ -1,0 +1,76 @@
+.saved-template-card {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.saved-template-actions,
+.id-generator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.id-generator {
+    padding: 1rem;
+}
+
+.id-generator-field-review,
+.id-generator-input {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.id-generator-field-review {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.id-generator-field-review label,
+.id-generator-input {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.id-generator-field-review input[type="checkbox"] {
+    justify-self: start;
+}
+
+.id-generator-print canvas {
+    display: block;
+    height: auto;
+    max-height: 70vh;
+    max-width: 100%;
+    width: auto;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .id-generator-print,
+    .id-generator-print * {
+        visibility: visible;
+    }
+
+    .id-generator-print {
+        left: 0;
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        top: 0;
+        width: 100%;
+    }
+
+    .id-generator-print h2,
+    .id-generator-actions {
+        display: none;
+    }
+
+    .id-generator-print canvas {
+        height: auto;
+        max-height: none;
+        max-width: 100%;
+        width: 100%;
+    }
+}

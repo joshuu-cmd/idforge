@@ -16,6 +16,16 @@ function Dashboard({name, onLogout }: DashboardProps) {
     const [isprofileOpen, setIsProfileOpen] = useState(false);
     const [isTemplateOpen, setIsTemplateOpen] = useState(false);
     const [isTemplateGalleryOpen, setIsTemplateGalleryOpen] = useState(false);
+    const [isGenerateIdOpen, setIsGenerateIdOpen] = useState(false);
+
+    if (isGenerateIdOpen) {
+        return (
+            <TemplateGallery
+                mode="generate"
+                onClose={() => setIsGenerateIdOpen(false)}
+            />
+        );
+    }
 
     if (isTemplateOpen) {
         return (
@@ -81,7 +91,17 @@ function Dashboard({name, onLogout }: DashboardProps) {
             <p><h1>Hello! <span>{name}</span></h1></p>
             <p>Welcome to IDForge, your number one Designer</p>
             <div id="content">
-                <div>
+                <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setIsGenerateIdOpen(true)}
+                    onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setIsGenerateIdOpen(true);
+                        }
+                    }}
+                >
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeYOgkh9F4l61iBnVYSCyAp30h4TTUSwX2VaNYkUBPDw&s=10" />
                     <p>Generate ID</p>
                 </div>

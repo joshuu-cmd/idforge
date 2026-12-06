@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.register-with-username]
 verify_jwt = false
+
+[functions.delete-id-template]
+verify_jwt = true
